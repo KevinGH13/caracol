@@ -30,7 +30,7 @@ export class Caracol {
     const diagonal: number[] = [];
     for (let i = 0; i < this.matriz.length; i++) {
       if (this.matriz[i] !== undefined && this.matriz[i]![i] !== undefined) {
-        diagonal.push(this.matriz[i][i]);
+        diagonal.push(this.matriz[i]![i]!);
       }
     }
     return diagonal;
