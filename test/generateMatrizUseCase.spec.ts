@@ -11,7 +11,7 @@ describe('GenerateMatrizUseCase', () => {
     generateMatrizUseCase = new GenerateMatrizUseCase();
   });
 
-  it('should call buildMatriz with the correct side', () => {
+  it('Debe llamar el método de construir matriz con el tamaño dado', () => {
     const size = 5;
     const mockBuildMatriz = jest.fn();
     const mockReturnRoute = jest.fn().mockReturnValue([[1, 2, 3, 4, 5], [16, 17, 18, 19, 6], [15, 24, 25, 20, 7], [14, 23, 22, 21, 8], [13, 12, 11, 10, 9]]);
@@ -27,9 +27,9 @@ describe('GenerateMatrizUseCase', () => {
     expect(mockBuildMatriz).toHaveBeenCalledWith(size);
   });
 
-  it('should return the result of returnRoute', () => {
-    const size = 3;
-    const expectedRoute = [[1, 2, 3], [8, 9, 4], [7, 6, 5]];
+  it('Debe retornar el resultado de la matriz', () => {
+    const size = 5;
+    const expectedRoute = [[[1, 2, 3, 4, 5], [16, 17, 18, 19, 6], [15, 24, 25, 20, 7], [14, 23, 22, 21, 8], [13, 12, 11, 10, 9]]];
     (Caracol as jest.Mock).mockImplementation(function (this: any) {
       this.side = size;
       this.buildMatriz = jest.fn();
