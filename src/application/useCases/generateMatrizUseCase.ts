@@ -1,14 +1,12 @@
 import { Caracol } from "../../domain/entities/caracol";
 
-export class generateMatrizUseCase {
-  private caracol: Caracol;
+export class GenerateMatrizUseCase {
 
-  constructor(size: number) {
-    this.caracol = new Caracol(size);
-  }
+  execute(size: number) {
+    const caracol = new Caracol();
 
-  execute() {
-    this.caracol.buildMatriz(this.caracol.side);
-    return this.caracol.returnRoute();
+    caracol.buildMatriz(size);
+
+    return caracol.returnRoute();
   }
 }

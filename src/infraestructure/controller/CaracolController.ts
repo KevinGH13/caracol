@@ -1,9 +1,8 @@
-import { generateMatrizUseCase } from "../../application/useCases/generateMatrizUseCase";
 import { Request, Response } from "express";
-
+import { GenerateMatrizUseCase } from "../../application/useCases/generateMatrizUseCase";
 
 export default class CaracolController {
-  constructor(private generaMatrizUseCase: generateMatrizUseCase) { }
+  constructor(private generaMatrizUseCase: GenerateMatrizUseCase) { }
 
   public async generateMatriz(req: Request, res: Response): Promise<void> {
     try {
@@ -12,8 +11,10 @@ export default class CaracolController {
       if (!size || isNaN(Number(size)) || Number(size) < 3 || Number(size) > 15) {
         res.status(400).json({ error: 'Size parameter must be a number between 3 and 15' });
       }
-      const matriz = this.generaMatrizUseCase.execute();
-      res.status(200).json({ data: matriz });
+
+      const matriz = this.generaMatrizUseCase.execute(Number(size));
+
+      res.status(200).json({ matriz });
     } catch (error) {
       res.status(500).json({ error: 'Internal Server Error' });
     }

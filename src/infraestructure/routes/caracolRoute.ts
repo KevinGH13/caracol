@@ -1,10 +1,8 @@
 import { Router } from "express";
 import CaracolController from "../controller/CaracolController";
 
-export default class CaracolRoute {
-  constructor(private caracolController: CaracolController) { }
+export function CaracolRoutes(caracolController: CaracolController, router: Router) {
+  router.get('/:size', (req, res) => caracolController.generateMatriz(req, res));
 
-  routes(app: Router): void {
-    app.use('/caracol', this.caracolController.generateMatriz);
-  }
+  return router;
 }

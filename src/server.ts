@@ -1,4 +1,7 @@
 import express from 'express';
+import CaracolController from './infraestructure/controller/CaracolController';
+import { GenerateMatrizUseCase } from './application/useCases/generateMatrizUseCase';
+import { CaracolRoutes } from './infraestructure/routes/CaracolRoute';
 
 async function startServer() {
   const app = express();
@@ -6,7 +9,11 @@ async function startServer() {
 
   app.use(express.json());
 
-  // app.use('/caracol');
+
+  const generaMatrizUseCase = new GenerateMatrizUseCase();
+  const caracolController = new CaracolController(generaMatrizUseCase);
+
+  app.use('/caracol', CaracolRoutes(caracolController, express.Router()));
 
 
   const server = app.listen(PORT, () => {

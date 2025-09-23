@@ -1,6 +1,7 @@
 export class Caracol {
   readonly matriz: number[][] = [];
-  constructor(public readonly side: number) {
+
+  constructor() {
   }
 
   buildMatriz(size: number) {
@@ -27,13 +28,19 @@ export class Caracol {
   }
 
   generateDiagonal() {
+    const size = this.matriz.length;
     const diagonal: number[] = [];
-    for (let i = 0; i < this.matriz.length; i++) {
-      if (this.matriz[i] !== undefined && this.matriz[i]![i] !== undefined) {
-        diagonal.push(this.matriz[i]![i]!);
-      }
+    const inverseDiagonal: number[] = [];
+
+    for (let i = 0; i < size; i++) {
+      diagonal.push(this.matriz[i]![i]!);
+      inverseDiagonal.push(this.matriz[i]![size - 1 - i]!);
     }
-    return diagonal;
+
+    return {
+      diagonal,
+      inverseDiagonal
+    };
   }
 
   returnRoute() {
