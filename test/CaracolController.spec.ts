@@ -60,9 +60,25 @@ describe('CaracolController', () => {
 
     await controller.generateMatriz(req as Request, res as Response);
 
-    expect(generateMatrizUseCase.execute).toHaveBeenCalledWith(5);
+    expect(generateMatrizUseCase.execute).toHaveBeenCalledWith(5, false);
     expect(res.status).toHaveBeenCalledWith(200);
-    expect(res.json).toHaveBeenCalledWith({ matriz: matrizMock });
+    expect(res.json).toHaveBeenCalledWith({ data: matrizMock });
+  });
+
+  it('Debe retornar un código 200 y las diagonales si el parámetro diagonals es true', async () => {
+    req.params = { size: '5', diagonals: 'true' };
+    const matrizConDiagonalesMock = {
+      matriz: [[[1, 2, 3, 4, 5], [16, 17, 18, 19, 6], [15, 24, 25, 20, 7], [14, 23, 22, 21, 8], [13, 12, 11, 10, 9]]],
+      diagonal: [1, 17, 25, 21, 9],
+      diagonalInversa: [5, 19, 25, 23, 13]
+    };
+    (generateMatrizUseCase.execute as jest.Mock).mockReturnValue(matrizConDiagonalesMock);
+
+    await controller.generateMatriz(req as Request, res as Response);
+
+    expect(generateMatrizUseCase.execute).toHaveBeenCalledWith(5, true);
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({ data: matrizConDiagonalesMock });
   });
 
   it('Debe retornar un código 500 si se lanza alguna excepción', async () => {

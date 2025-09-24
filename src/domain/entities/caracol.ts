@@ -38,8 +38,8 @@ export class Caracol {
     }
 
     return {
-      diagonal,
-      inverseDiagonal
+      diagonal: JSON.stringify(diagonal),
+      diagonalInversa: JSON.stringify(inverseDiagonal)
     };
   }
 

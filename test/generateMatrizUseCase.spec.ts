@@ -1,4 +1,4 @@
-import { GenerateMatrizUseCase } from '../src/application/useCases/GenerateMatrizUseCase';
+import { GenerateMatrizUseCase } from '../src/application/useCases/generateMatrizUseCase';
 import { Caracol } from '../src/domain/entities/caracol';
 
 jest.mock('../src/domain/entities/caracol');
